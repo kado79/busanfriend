@@ -28,15 +28,24 @@
 ## 웹 로그인·회원가입 (`login.js`)
 
 - **회원가입 절차는 웹에만 있다.** 관리자 화면(bf-admin)에는 가입이 없고, 관리자는 웹에서 가입한 계정의 권한을 DB 에서 바꿔 만든다(규칙 원문: bf-back `CLAUDE.md` 「회원가입·관리자 계정 규칙」).
-- 흐름: 구글 공식 버튼(GIS `renderButton`)·카카오 JS SDK v1 팝업 → id_token → `POST /api/auth/social/login` (`clientKind: "WEB"`)
-  → 가입 안 됐으면 약관 동의 → `POST /api/auth/social/signup` → `GET /api/auth/me` 로 이름 표시. 로그아웃 `POST /api/auth/logout`.
+- 흐름 (2026-12-05 로그인 교체 2단계, 설계: bf-back `docs/plan/2026-12-05-login-replacement.md` §3.7):
+  - 구글: `POST /api/auth/nonce` 로 1회용 nonce 를 받아 공식 버튼(GIS `initialize({ nonce })`·`renderButton`) → id_token → `POST /api/auth/social/login` (`clientKind: "WEB"`).
+    nonce 는 한 번 시도하면 끝이고 10분 뒤 만료라, 시도할 때마다·만료 30초 전에 새로 받아 버튼을 다시 그린다.
+  - 카카오: SDK 없이 `/api/auth/social/kakao/authorize?clientKind=WEB&returnTo=/` 로 페이지를 옮긴다 → 서버가 카카오와 직접 주고받고
+    `/#bf_handoff=…`(취소·장애는 `/#bf_login_error=CANCELLED|UNAVAILABLE`)로 돌려보낸다 → login.js 가 # 뒤 값을 곧바로 지우고 `POST /api/auth/social/handoff {handoff, clientKind:"WEB"}`.
+    응답은 social/login 과 같아 아래 가입·재동의 처리를 같이 쓴다. 카카오 JS SDK v1(2026-12-31 종료)은 더 이상 불러오지 않는다(지도는 다른 SDK).
+  - 페이지를 떠나므로 열려던 질문·신청서 창과 언어를 sessionStorage `bf_web_login_return` 에 적어 두고, 돌아와 로그인이 끝나면 그 창을 다시 연다(창에 적던 글은 사라진다).
+  - 가입 안 됐으면 약관 동의 → `POST /api/auth/social/signup` → `GET /api/auth/me` 로 이름 표시. 로그아웃 `POST /api/auth/logout`.
 - 가입한 회원이라도 로그인 응답에 `pendingAgreements`(새 필수 약관·올라간 버전)가 있으면 같은 동의 화면으로 재동의를 받아 `POST /api/agreements` 로 저장한 뒤 로그인을 끝낸다. 동의하지 않고 창을 닫으면 받은 토큰을 서버에서 폐기한다(관리자 화면과 같은 처리).
-- 토큰은 localStorage `bf_web_auth` 에 둔다(서버 없는 정적 사이트라 HttpOnly 쿠키를 못 쓴다). 다시 들어오면 `/auth/me` → 만료 시 `/auth/refresh` 한 번.
-  - refresh 는 한 번 쓰면 폐기된다. 재발급에 실패했어도 다른 탭이 먼저 새 토큰을 저장했으면 지우지 않고 그것을 쓴다.
-  - 로그아웃할 때 access 가 만료됐으면 재발급한 access 로 다시 로그아웃한다(서버의 refresh 까지 폐기되게).
+- 토큰은 localStorage `bf_web_auth` 에 둔다(서버 없는 정적 사이트라 HttpOnly 쿠키를 못 쓴다 — 서버가 주는 쿠키로 바꿀지는 로그인 교체 3단계). 다시 들어오면 `/auth/me` 로 확인한다.
+  - **401 만** 「로그인이 풀렸을 수 있다」로 본다: refresh 한 번 → 원래 요청 한 번 더 → 또 401(또는 refresh 가 401)이면 토큰을 지우고 로그아웃 상태.
+    403(권한 없음·보안 장치 거절)·5xx·네트워크 오류에서는 토큰을 지우지 않는다. 질문·신청서 창은 403 이면 「이 요청은 허용되지 않았습니다」를 보인다.
+  - refresh 는 한 번 쓰면 폐기되므로 탭 사이 잠금(Web Locks `bf-web-refresh`, 없는 브라우저는 잠금 없이) 안에서 하고, 다른 탭이 먼저 새 토큰을 저장했으면 그것을 쓴다.
+  - 로그아웃(재동의 취소 포함)은 Bearer access 와 본문 `{refreshToken}` 을 함께 보낸다. 서버는 access 가 유효하면 access 로, 만료·폐기면 refresh 로 끊는다(`/auth/logout` 은 로그인 없이 부를 수 있고 항상 204 라 401 재시도가 일어나지 않는다).
 - 로그인 버튼이 보이면 login.js 가 `body.auth-on` 을 붙인다. 좁은 화면(760px 이하)에서는 이 표시로 로고를 버튼 묶음 아래로 내린다(오른쪽 위 묶음이 로고를 덮지 않게). 버튼에 무엇을 더 넣으면 휴대폰 폭 360px 에서 다시 확인한다.
 - 구글 동의화면이 「테스트 중」이라 테스트 사용자로 등록한 계정만 구글 로그인된다(일반 공개는 개인정보처리방침·이용약관 공개 주소가 필요).
-- 구글 OAuth 「승인된 JavaScript 원본」·카카오 「JavaScript SDK 도메인」은 포트까지 포함한 주소(origin)로 등록한다 — 데모는 `https://busanfriend.duckdns.org:7070`. 빠지면 데모에서 소셜 로그인이 실패한다.
+- 구글 OAuth 「승인된 JavaScript 원본」은 포트까지 포함한 주소(origin)로 등록한다 — 데모는 `https://busanfriend.duckdns.org:7070`. 빠지면 데모에서 구글 로그인이 실패한다.
+  카카오는 웹 화면이 SDK 를 쓰지 않으므로 콘솔의 「Redirect URI」(서버 콜백 `https://busanfriend.duckdns.org:7070/api/auth/social/kakao/callback`)가 맞아야 한다(bf-back 설정).
 
 ## 질문·신청서 창 (`survey.js`)
 
@@ -91,3 +100,4 @@
 | 2026-12-05 | 데모 주소를 `https://busanfriend.duckdns.org:7070` 으로 고침 — 주소별 동작 표, 소셜 로그인 origin 등록 안내, 공통 운영 규칙 「서버」 항목(4개 레포 같은 문구) |
 | 2026-12-05 | 「질문·신청서 창 (`survey.js`)」 절 추가 — 링크 가로채기·로그인 연결·보내기 오류 처리, 체험 카드에서 선택지 자동 생성(카드를 바꾸면 bf-admin 글자 표도) |
 | 2026-12-05 | 공통 운영 규칙에 「작업일지는 `docs/daily/`」 한 줄 추가 — bf-front 는 공개 저장소라 일지를 두지 않고 bf-back 일지에 적는다 |
+| 2026-12-05 | 로그인 교체 2단계 반영 — 카카오를 서버 이동(authorize → `#bf_handoff` → handoff)으로, 구글에 서버 nonce, 401 만 갱신·탭 잠금, 열려던 질문·신청서 창 되살리기, 카카오 SDK·`map/kakao-key.js` 를 첫 화면에서 뺌 |

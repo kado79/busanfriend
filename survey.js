@@ -6,8 +6,9 @@
   - 링크를 누르면 bfAuth.ensureLogin 으로 로그인(처음이면 가입)을 마친 뒤 같은 페이지에서 창을 연다.
     이름(신청서는 이메일도) 칸이 비어 있으면 로그인한 계정 값으로 채운다.
   - 보내기: POST /api/web/data/survey/ask-first · /api/web/data/survey/apply-to-stay (bfAuth.authedFetch — 토큰이 만료됐으면 재발급 한 번)
-    401·403 으로 로그인이 지워졌으면(bfAuth.me() 가 null) 「다시 로그인」 + 로그인 창(입력은 그대로), 429 → 「잠시 뒤」,
-    그 밖(로그인이 살아 있는 403 포함) → 「보내지 못했습니다」.
+    401 로 로그인이 지워졌으면(bfAuth.me() 가 null) 「다시 로그인」 + 로그인 창(입력은 그대로),
+    로그인이 살아 있는 403(권한 없음·보안 장치 거절 — 토큰은 지우지 않는다) → 「허용되지 않았습니다」, 429 → 「잠시 뒤」,
+    그 밖 → 「보내지 못했습니다」.
     서버 문구는 한국어라 손님 화면에는 쓰지 않고, 상태 코드별로 준비한 두 언어 문구를 보인다.
   - 창을 닫아도 입력(신청서는 현재 단계도)은 남는다. 보내기에 성공했을 때만 비운다.
   - 신청서 「하고 싶은 것」 선택지는 페이지 체험 카드(#together .card[data-photos])에서 만든다 — 값은 카드 키, 글은 카드 제목 두 언어.
@@ -45,6 +46,9 @@
     // 429 는 1분 안에 다시 보냄·하루 5건 넘음 두 경우 — 서버 문구(한국어)는 쓰지 않으므로 한 문구로 둘 다 안내
     wait: ["Please wait a moment and try again. If you have already sent several today, please try again tomorrow.", "잠시 뒤 다시 보내 주세요. 오늘 이미 여러 번 보냈다면 내일 다시 보내 주세요."],
     fail: ["Couldn't send. Please try again.", "보내지 못했습니다. 다시 시도해 주세요."],
+    // 403 — 로그인은 살아 있는데 거절(권한 없음, 또는 서버 앞 보안 장치가 글 내용을 막음). 다시 로그인해도 같으므로 로그인 창을 열지 않는다
+    forbidden: ["This request was not allowed. If your message has unusual symbols or links, please remove them and try again.",
+      "이 요청은 허용되지 않았습니다. 글에 특수 기호나 링크가 있다면 빼고 다시 보내 주세요."],
   };
   const tooLong = (n) => [`Please use ${n} characters or fewer.`, `${n}자 이내로 적어 주세요.`];
 
@@ -145,10 +149,12 @@
   async function handleError(e, kind, dlg, onBadRequest) {
     if ((e.status === 401 || e.status === 403) && !A.me()) {
       // 재발급까지 실패해 로그인이 지워진 상태 → 로그인 창을 이 창 위에 연다. 다시 로그인하면 입력 그대로 이 창으로 돌아온다.
-      // 로그인이 살아 있는 403(재발급은 됐는데 거절 — 방화벽 등)은 다시 로그인해도 같으니 아래 「보내지 못했습니다」로 간다
+      // 로그인이 살아 있는 403(권한 없음·방화벽 등)은 다시 로그인해도 같으니 아래 「허용되지 않았습니다」로 간다
       showMsg(dlg, T.relogin);
       const me = await A.ensureLogin(kind);
       if (me) showMsg(dlg, T.loggedIn, false);
+    } else if (e.status === 403) {
+      showMsg(dlg, T.forbidden);
     } else if (e.status === 429) {
       showMsg(dlg, T.wait);
     } else if (e.status === 400 && onBadRequest) {
