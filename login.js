@@ -287,8 +287,8 @@
     const re = consent.mode === "reconsent";
     $("auth-consent-title").innerHTML = re ? bi("Updated terms", "약관 변경 안내") : bi("Create your account", "회원가입");
     $("auth-consent-sub").innerHTML = re
-      ? bi("Our terms have changed. Please agree to continue. The terms are written in Korean.", "약관이 바뀌었습니다. 동의하면 로그인이 끝납니다.")
-      : bi("Agree to the terms below to finish signing up. The terms are written in Korean.", "아래 약관에 동의하면 가입이 끝납니다.");
+      ? bi("Our terms have changed. Please agree to continue. The terms are in English and Korean; if they differ, the Korean version applies.", "약관이 바뀌었습니다. 동의하면 로그인이 끝납니다.")
+      : bi("Agree to the terms below to finish signing up. The terms are in English and Korean; if they differ, the Korean version applies.", "아래 약관에 동의하면 가입이 끝납니다.");
     $("auth-signup").innerHTML = re ? bi("Agree and continue", "동의하고 계속하기") : bi("Agree and sign up", "동의하고 가입하기");
     const list = $("auth-terms");
     list.innerHTML = consent.items.map((it, i) => `

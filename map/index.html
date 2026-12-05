@@ -193,7 +193,8 @@ const T = {
     trailName: (t) => t,
     footer: `거리는 GPX로 계산한 값이고, 괄호 안은 두루누비 공식 거리다.<br>
       오르막 합계는 GPX 높이가 고르게 들어 있으면 GPX로, 아니면 지형 고도(Open-Meteo, 90m 격자)로 계산한 근사치다 (코스 상세에 표시).<br>
-      경로 자료: 한국관광공사 두루누비(공공데이터포털 이용허락 "제한 없음") · 지도: 카카오맵 (오른쪽 위에서 지도·스카이뷰 전환)`,
+      경로 자료: 한국관광공사 두루누비(공공데이터포털 이용허락 "제한 없음") · 지도: 카카오맵 (오른쪽 위에서 지도·스카이뷰 전환)<br>
+      <a href="../privacy.html?lang=ko">개인정보 처리방침</a> · <a href="../terms.html?lang=ko">이용약관</a>`,
     fileMsg: "카카오맵은 파일로 직접 열면 표시되지 않는다.<br><b>serve.cmd</b> 를 실행한 뒤 <b>http://localhost:8000/map/</b> 으로 연다.",
     keyMsg: "카카오 JavaScript 키가 없다. <b>kakao-key.js</b> 에 키를 넣는다.",
     loadMsg: "카카오맵을 불러오지 못했다. 키와 등록한 사이트 주소를 확인한다.",
@@ -222,7 +223,8 @@ const T = {
       "러닝": "Easy run (flat river & beach)", "트레일런": "Trail run (mountain)" })[t] || t,
     footer: `Distances are calculated from the GPS tracks (official distance in brackets).<br>
       Total climb uses the track's own elevation when it is clean, otherwise terrain data (Open-Meteo, 90 m grid) — approximate (shown on each course).<br>
-      Route data: Korea Tourism Organization, Durunubi · Map: Kakao Map (map labels are in Korean; switch Map / Skyview at the top right)`,
+      Route data: Korea Tourism Organization, Durunubi · Map: Kakao Map (map labels are in Korean; switch Map / Skyview at the top right)<br>
+      <a href="../privacy.html">Privacy Policy</a> · <a href="../terms.html">Terms of Use</a>`,
     fileMsg: "Kakao Map does not load from a local file. Run <b>serve.cmd</b> and open <b>http://localhost:8000/map/</b>.",
     keyMsg: "The Kakao JavaScript key is missing. Put it in <b>kakao-key.js</b>.",
     loadMsg: "Could not load Kakao Map. Check the key and the registered site address.",

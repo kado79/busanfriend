@@ -1,0 +1,510 @@
+<!doctype html>
+<!--
+  Busan Friend — 개인정보 처리방침 (Privacy Policy) 공개 페이지
+  - 관리자 정보 동의 게시본과 내용을 맞춘다 — 한쪽을 고치면 다른 쪽도 고친다.
+  - #delete-data 는 데이터 삭제 안내 주소로 쓴다 — id 를 바꾸지 않는다.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 방문자 집계: Google Analytics 4 — 첫 화면과 같은 조건(운영 주소 busanfriend.com 에서만 불러온다) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  if (/^(www\.)?busanfriend\.com$/.test(location.hostname)) {
+    const ga = document.createElement("script");
+    ga.async = true;
+    ga.src = "https://www.googletagmanager.com/gtag/js?id=G-NJ0TJZCLLF";
+    document.head.appendChild(ga);
+    gtag('js', new Date());
+    gtag('config', 'G-NJ0TJZCLLF');
+  }
+</script>
+<title>Privacy Policy — Busan Friend</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="How Busan Friend collects, uses, keeps and deletes your personal information.">
+<script>
+  // 화면을 그리기 전에 언어를 정해 두어야 영어가 잠깐 보였다 바뀌지 않는다
+  document.documentElement.dataset.lang = new URLSearchParams(location.search).get("lang") === "ko" ? "ko" : "en";
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Figtree:wght@400;500;600&family=Noto+Serif+KR:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  /* 첫 화면(index.html)의 디자인 기준을 따른다: 남색·모래·종이, 주황은 쓰지 않음(신청 버튼 전용), 간격 4px 단위, 알약 모양 없음 */
+  :root {
+    --h2: clamp(1.75rem, 3.6vw, 2.5rem);
+    --night: #0f1e2e;
+    --sea: #12355b;
+    --sand: #f6efe4;
+    --paper: #fffdf9;
+    --ink: #1c2733;
+    --muted: #5b6b7b;
+    --line: #e6ddd0;
+    --hair: rgba(28,39,51,.12);
+    --radius: 16px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    font-family: "Figtree", system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.6;
+    font-size: 17px;
+  }
+  h1, h2, h3 { font-family: "Fraunces", "Noto Serif KR", Georgia, serif; font-weight: 500; line-height: 1.2; margin: 0 0 8px; }
+  p { margin: 0 0 16px; }
+  strong { font-weight: 600; }
+  a { color: var(--sea); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--sea); outline-offset: 2px; }
+  .doc-head :focus-visible { outline-color: #fff; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+  /* Language */
+  html:not([data-lang="ko"]) body [lang="ko"], html[data-lang="ko"] body [lang="en"] { display: none !important; }
+  html[data-lang="ko"] body { word-break: keep-all; }
+  .top-right { position: fixed; top: 16px; right: 16px; z-index: 50; display: flex; align-items: center; gap: 8px; }
+  .langs { display: flex; gap: 4px; padding: 4px;
+    border: 1px solid var(--hair); border-radius: 10px; background: rgba(255,255,255,.94); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  .langs a { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 6px; font-size: 13px; font-weight: 500;
+    color: var(--muted); text-decoration: none; transition: background-color 150ms var(--ease), color 150ms var(--ease); }
+  .langs a:hover { color: var(--ink); }
+  .langs a[aria-current="true"] { background: var(--night); color: #fff; }
+
+  /* 머리 — 첫 화면과 같은 남색 바탕 */
+  .doc-head { background: var(--night); color: #fff; padding: 16px 0 48px; }
+  .brand { display: inline-flex; align-items: center; gap: 12px; font-family: "Fraunces", serif; font-size: 20px; font-weight: 500; color: #fff; text-decoration: none; }
+  .brand img { width: 40px; height: 40px; border-radius: 10px; box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
+  .doc-head h1 { font-size: var(--h2); margin: 48px 0 12px; }
+  .doc-head .meta { margin: 0; font-size: 15px; color: rgba(255,255,255,.72); }
+
+  /* 본문 */
+  main { padding: 48px 0 80px; }
+  .intro { font-size: 18px; line-height: 1.7; }
+  .toc { margin: 32px 0 0; padding: 20px 24px; border-radius: var(--radius); background: var(--sand); }
+  .doc .toc h2 { font-size: 18px; margin: 0 0 8px; color: var(--sea); }
+  .toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 32px; font-size: 15px; }
+  .toc li { break-inside: avoid; padding: 4px 0; }
+  .doc section { padding-top: 40px; scroll-margin-top: 72px; }
+  .doc section + section { border-top: 1px solid var(--line); margin-top: 40px; }
+  .doc h2 { font-size: 20px; color: var(--sea); margin-bottom: 16px; }
+  .doc h3 { font-family: inherit; font-size: 17px; font-weight: 600; margin: 20px 0 4px; }
+  .doc ul { margin: 0 0 16px; padding-left: 20px; }
+  .doc ul ul { margin: 4px 0 0; }
+  .doc li { margin: 4px 0; }
+  .doc .small { font-size: 15px; color: var(--muted); }
+  .box { margin: 16px 0; padding: 16px 20px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+
+  footer { padding: 32px 0; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); text-align: center; }
+
+  @media (max-width: 760px) {
+    .wrap { padding: 0 16px; }
+    .doc-head { padding-top: 72px; }
+    .toc ol { columns: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-right">
+  <nav class="langs" aria-label="Language">
+    <a href="?lang=en" data-l="en">EN</a><a href="?lang=ko" data-l="ko">한국어</a>
+  </nav>
+</div>
+
+<header class="doc-head">
+  <div class="wrap">
+    <a class="brand keep-lang" href="./"><img src="favicon.svg" alt="" width="40" height="40">Busan Friend</a>
+    <h1><span lang="en">Privacy Policy</span><span lang="ko">개인정보 처리방침</span></h1>
+    <p class="meta"><span lang="en">Version 1.0 · Effective 5 December 2026</span><span lang="ko">버전 1.0 · 시행일 2026년 12월 5일</span></p>
+  </div>
+</header>
+
+<main class="doc">
+  <div class="wrap">
+    <p class="intro" lang="en">The operator of Busan Friend (“the operator”, “we”) takes your privacy seriously and follows Korea’s Personal Information Protection Act and other applicable laws. This policy covers the Busan Friend website (busanfriend.com), its member features, and the Busan family stay program you apply for through the website.</p>
+    <p class="intro" lang="ko">Busan Friend 운영자(이하 "운영자")는 이용자의 개인정보를 소중히 다루며 「개인정보 보호법」 등 관련 법령을 지킵니다. 이 방침은 Busan Friend 웹사이트(busanfriend.com)와 회원 기능, 웹사이트에서 신청하는 부산 가정 체류 프로그램에 적용됩니다.</p>
+
+    <nav class="toc" aria-label="Contents">
+      <h2><span lang="en">Contents</span><span lang="ko">목차</span></h2>
+      <ol>
+        <li><a href="#collect"><span lang="en">What we collect</span><span lang="ko">처리하는 개인정보 항목</span></a></li>
+        <li><a href="#purpose"><span lang="en">Why we use it</span><span lang="ko">처리 목적</span></a></li>
+        <li><a href="#retention"><span lang="en">How long we keep it</span><span lang="ko">보유 기간과 파기</span></a></li>
+        <li><a href="#sharing"><span lang="en">Sharing with others</span><span lang="ko">제3자 제공</span></a></li>
+        <li><a href="#providers"><span lang="en">Service providers and transfers abroad</span><span lang="ko">처리 위탁·국외 이전</span></a></li>
+        <li><a href="#cookies"><span lang="en">Cookies, browser storage and other tools</span><span lang="ko">쿠키·브라우저 저장소·외부 도구</span></a></li>
+        <li><a href="#rights"><span lang="en">Your rights and how to delete your data</span><span lang="ko">이용자의 권리와 삭제 요청 방법</span></a></li>
+        <li><a href="#children"><span lang="en">Children under 14</span><span lang="ko">만 14세 미만 아동</span></a></li>
+        <li><a href="#security"><span lang="en">How we protect your information</span><span lang="ko">안전성 확보 조치</span></a></li>
+        <li><a href="#contact"><span lang="en">Privacy officer</span><span lang="ko">개인정보 보호책임자</span></a></li>
+        <li><a href="#help"><span lang="en">If you need more help</span><span lang="ko">권익침해 구제 방법</span></a></li>
+        <li><a href="#changes"><span lang="en">Changes to this policy</span><span lang="ko">방침의 변경</span></a></li>
+      </ol>
+    </nav>
+
+    <section id="collect">
+      <h2><span lang="en">1. What we collect</span><span lang="ko">1. 처리하는 개인정보 항목</span></h2>
+      <div lang="en">
+        <h3>a. Sign-up and log-in (required)</h3>
+        <ul>
+          <li>From Google or Kakao: your account ID with that service, your name (Kakao: nickname) and your email address (Kakao: only if you agree to share it)</li>
+          <li>When you accept our terms: which documents and versions you accepted, when, your IP address and browser information</li>
+          <li>When you log in: the time, your IP address and browser information</li>
+        </ul>
+        <h3>b. Stay applications</h3>
+        <p>You can apply in whichever way suits you: ① the form on our website (after logging in with Google or Kakao), ② our Google Form, or ③ by email, Instagram DM, WhatsApp, Telegram or KakaoTalk. If the website forms (the application and “Ask first”) aren’t available yet, please use our Google Form, email or a chat app.</p>
+        <ul>
+          <li>Required: name, email address, country, the chat app we should use and your ID or number on it, number of guests, arrival and departure dates, whether you’d like to stay at the host’s home or join activities only, the activities you’d like to do, fitness level, whether you need an airport pick-up, your filming preference, and your confirmation of the notes on costs, safety and privacy</li>
+          <li>Optional: anything else you’d like to do, foods you can’t eat (allergies, diet), a short self-introduction, how you heard about us</li>
+          <li>Website form only: the account it was sent from, when it was received and when you confirmed the notes</li>
+          <li>After your booking is confirmed, if you want an airport pick-up: your flight number and arrival time</li>
+          <li>By email or chat: whatever you choose to send us</li>
+        </ul>
+        <p class="small">“Foods you can’t eat” is optional. We use it only to prepare your meals, and you don’t have to fill it in.</p>
+        <h3>c. Questions</h3>
+        <ul>
+          <li>Through the website’s “Ask first” form (after logging in) or our Google Form — required: your question and where we should reply; optional: your name and when you might visit</li>
+          <li>Website form only: the account it was sent from and when it was received</li>
+          <li>By email or chat: whatever you choose to send us</li>
+        </ul>
+        <h3>d. Photos and videos</h3>
+        <ul><li>Only if you agree to filming: photos and videos taken during your stay</li></ul>
+        <h3>e. Created automatically</h3>
+        <ul>
+          <li>Server logs: web server access logs (IP address, time, page requested, browser information), error logs and application logs</li>
+          <li>Visit statistics on busanfriend.com (Google Analytics — see sections 5 and 6)</li>
+        </ul>
+        <p>We do not collect passwords, dates of birth, gender, national ID numbers or payment details. We only have your phone number if you give it to us as a contact (for example, your WhatsApp number).</p>
+      </div>
+      <div lang="ko">
+        <h3>가. 회원 가입·로그인 (필수)</h3>
+        <ul>
+          <li>구글 또는 카카오가 넘겨주는 정보: 구글·카카오 계정의 식별번호, 이름(카카오는 닉네임), 이메일 주소(카카오는 이용자가 제공에 동의한 경우)</li>
+          <li>약관에 동의할 때: 동의한 항목·버전·시각, 접속 IP 주소, 브라우저 정보</li>
+          <li>로그인할 때: 로그인 시각, 접속 IP 주소, 브라우저 정보</li>
+        </ul>
+        <h3>나. 체류 신청</h3>
+        <p>신청은 ① 웹사이트 신청서(구글·카카오 로그인 후) ② 구글 폼 ③ 이메일·인스타그램 DM·WhatsApp·텔레그램·카카오톡 가운데 편한 방법으로 할 수 있습니다. 웹사이트 신청서·「먼저 물어보기」를 아직 쓸 수 없으면 구글 폼·이메일·채팅 앱을 이용해 주세요.</p>
+        <ul>
+          <li>필수: 이름, 이메일 주소, 나라, 연락받을 채팅 앱과 그 앱의 아이디나 번호, 인원, 도착일·출발일, 숙박 방식(호스트 집에 머물기 또는 체험만), 하고 싶은 체험, 체력 수준, 공항 픽업 필요 여부, 촬영 동의 여부, 비용·안전·개인정보 안내 확인</li>
+          <li>선택: 그 밖에 하고 싶은 것, 못 먹는 음식(알레르기·식단), 자기소개, 알게 된 경로</li>
+          <li>웹사이트 신청서에만: 신청서를 보낸 계정, 접수 시각, 안내를 확인한 시각</li>
+          <li>예약 확정 뒤 공항 픽업을 원할 때: 항공편 번호·도착 시각</li>
+          <li>이메일·채팅: 이용자가 보낸 내용</li>
+        </ul>
+        <p class="small">「못 먹는 음식」은 선택 칸입니다. 식사 준비에만 쓰며, 적지 않아도 됩니다.</p>
+        <h3>다. 질문</h3>
+        <ul>
+          <li>웹사이트 「먼저 물어보기」(로그인 후) 또는 구글 폼 — 필수: 질문 내용, 답장받을 곳 / 선택: 이름, 방문 예정 시기</li>
+          <li>웹사이트 질문에만: 보낸 계정, 접수 시각</li>
+          <li>이메일·채팅: 이용자가 보낸 내용</li>
+        </ul>
+        <h3>라. 사진·영상</h3>
+        <ul><li>촬영에 동의한 경우에만, 체류 중 찍은 사진·영상</li></ul>
+        <h3>마. 자동으로 생기는 정보</h3>
+        <ul>
+          <li>서버 기록: 웹 서버 접속 기록(접속 IP 주소, 접속 시각, 요청한 주소, 브라우저 정보), 오류 기록, 앱 기록</li>
+          <li>busanfriend.com 방문 통계(구글 애널리틱스 — 5·6항 참고)</li>
+        </ul>
+        <p>운영자는 비밀번호, 생년월일, 성별, 주민등록번호 같은 고유식별정보, 결제 정보를 모으지 않습니다. 전화번호는 이용자가 연락처로 직접 적은 경우(예: WhatsApp 번호)에만 받습니다.</p>
+      </div>
+    </section>
+
+    <section id="purpose">
+      <h2><span lang="en">2. Why we use it</span><span lang="ko">2. 처리 목적</span></h2>
+      <div lang="en">
+        <ul>
+          <li><strong>Membership:</strong> identifying you, keeping you logged in, preventing abuse, keeping a record of your consent, telling you about important changes</li>
+          <li><strong>The stay program:</strong> reading and answering your application or question, letting the operator know by email that a new one has arrived, planning your days, room, meals and airport pick-up, keeping in touch during your stay</li>
+          <li><strong>Photos and videos:</strong> within what you agreed to — a record of your stay and videos introducing Busan Friend (for example on YouTube)</li>
+          <li><strong>Running the service:</strong> responding to security incidents, fixing errors, improving the service</li>
+          <li><strong>Visit statistics:</strong> on busanfriend.com we use Google Analytics to see which pages people read. We only look at statistics that don’t identify you.</li>
+        </ul>
+        <p>We don’t use your information for anything else. We don’t send advertising or marketing messages, and we don’t use your location information. If this changes, we’ll tell you first and ask for your consent where needed.</p>
+      </div>
+      <div lang="ko">
+        <ul>
+          <li><strong>회원 관리:</strong> 본인 식별, 로그인 유지, 부정 이용 방지, 약관 동의 기록 보관, 중요한 변경 알림</li>
+          <li><strong>체류 프로그램:</strong> 신청·질문 확인과 답장, 새 신청·질문이 들어왔음을 운영자에게 메일로 알림, 일정·숙박·식사·공항 픽업 준비, 체류 중 연락</li>
+          <li><strong>사진·영상:</strong> 동의한 범위 안에서 체류 기록과 Busan Friend 소개 영상(예: 유튜브)에 사용</li>
+          <li><strong>서비스 운영:</strong> 보안 사고 대응, 오류 확인, 서비스 개선</li>
+          <li><strong>방문 통계:</strong> busanfriend.com에서 구글 애널리틱스로 어떤 페이지가 많이 읽히는지 파악(개인을 알아보지 않는 통계로만 봅니다)</li>
+        </ul>
+        <p>운영자는 위 목적 밖으로 개인정보를 쓰지 않습니다. 광고·마케팅 메시지를 보내지 않고, 위치정보를 쓰지 않습니다. 목적이 바뀌면 미리 알리고 필요한 동의를 받습니다.</p>
+      </div>
+    </section>
+
+    <section id="retention">
+      <h2><span lang="en">3. How long we keep it</span><span lang="ko">3. 보유 기간과 파기</span></h2>
+      <div lang="en">
+        <ul>
+          <li><strong>Account details, consent records and log-in records:</strong> kept while you are a member. When you close your account, they are deleted without delay, together with the applications and questions you sent through the website and the notification emails about them. You can sign up again later with the same Google or Kakao account. Accounts whose use has been restricted (Terms of Use, Article 11) are deleted in the same way when the member asks to close the account or when the operator cancels the membership.</li>
+          <li><strong>Applications and questions:</strong> deleted once 1 year has passed since we received them. Our server deletes website applications and questions automatically every day; the operator deletes Google Form responses, notification emails and applications or questions received by email or chat (including flight details for an airport pick-up) on the same basis. If you ask, we delete them sooner, without delay.</li>
+          <li><strong>Photos and videos:</strong> originals are deleted within 1 year after your stay ends, except the ones chosen for publishing. Published videos stay up until you ask us to take them down — if you ask, we take them down or blur your face. We may not be able to remove copies that other people have already downloaded or shared.</li>
+          <li><strong>Server logs</strong> (web server access logs, error logs and application logs): kept for 1 day, then deleted automatically.</li>
+          <li><strong>Records of admin access:</strong> records of the operator’s and admins’ access to personal information through the admin pages are kept separately for 1 year, as Korea’s Standards for Ensuring the Safety of Personal Information require, then deleted.</li>
+          <li><strong>Backups:</strong> we back up the database every day and delete each backup automatically after 14 days, so information that has been deleted can remain in a backup for up to 14 days.</li>
+          <li><strong>Google Analytics data:</strong> deleted automatically after 2 months.</li>
+        </ul>
+        <p>How we delete: when the retention period ends or the purpose has been achieved, we delete the information without delay. Information our server deletes automatically is deleted at a set time every day; the operator deletes the rest directly. Electronic files are deleted so that they can’t be recovered. We don’t print personal information.</p>
+      </div>
+      <div lang="ko">
+        <ul>
+          <li><strong>회원 정보·약관 동의 기록·로그인 기록:</strong> 회원인 동안 보관합니다. 탈퇴하면 웹사이트로 보낸 신청서·질문과 그 접수 알림 메일까지 함께 지체 없이 삭제하며, 나중에 같은 구글·카카오 계정으로 다시 가입할 수 있습니다. 이용이 제한된 계정(이용약관 제11조)도 탈퇴를 요청하거나 운영자가 회원 자격을 해지하면 같은 방법으로 삭제합니다.</li>
+          <li><strong>체류 신청·질문:</strong> 받은 날부터 1년이 지나면 삭제합니다. 웹사이트 신청서·질문은 서버가 매일 자동으로 지우고, 구글 폼 응답·접수 알림 메일·이메일이나 채팅으로 받은 신청·질문(공항 픽업용 항공편 정보 포함)은 운영자가 같은 기준으로 지웁니다. 그 전이라도 요청하면 지체 없이 삭제합니다.</li>
+          <li><strong>사진·영상:</strong> 원본은 체류가 끝난 뒤 1년 안에 삭제합니다(공개용으로 고른 것만 남깁니다). 공개한 영상은 내려 달라고 요청할 때까지 게시하며, 요청하면 내리거나 얼굴을 가립니다. 다만 다른 사람이 이미 내려받거나 퍼 간 사본은 운영자가 지울 수 없을 수 있습니다.</li>
+          <li><strong>서버 기록</strong>(웹 서버 접속 기록·오류 기록·앱 기록): 1일(하루) 보관 후 자동 삭제</li>
+          <li><strong>관리자 접속 기록:</strong> 운영자·관리자가 관리자 화면에서 개인정보를 처리한 접속 기록은 「개인정보의 안전성 확보조치 기준」에 따라 1년 동안 따로 보관한 뒤 삭제합니다.</li>
+          <li><strong>백업:</strong> 데이터베이스를 매일 백업하고, 백업본은 14일이 지나면 자동으로 지워집니다. 그래서 삭제한 정보도 백업본에는 최대 14일 남았다가 지워집니다.</li>
+          <li><strong>구글 애널리틱스 데이터:</strong> 2개월 뒤 자동 삭제</li>
+        </ul>
+        <p>파기 절차와 방법: 보유 기간이 끝나거나 목적을 이룬 정보는 지체 없이 파기합니다. 서버가 자동으로 지우는 정보는 매일 정해진 시각에, 그 밖의 정보는 운영자가 직접 지웁니다. 전자 파일은 되살릴 수 없는 방법으로 지웁니다. 개인정보를 종이로 출력해 보관하지 않습니다.</p>
+      </div>
+    </section>
+
+    <section id="sharing">
+      <h2><span lang="en">4. Sharing with others</span><span lang="ko">4. 제3자 제공</span></h2>
+      <p lang="en">We don’t give your personal information to anyone else. The hosts are the operator and the operator’s family. If we start connecting guests with other host families, we’ll first tell you who receives what, why and for how long, and ask for your consent. The only exception is when the law requires it, for example a lawful request from investigators.</p>
+      <p lang="ko">운영자는 이용자의 개인정보를 다른 사람에게 제공하지 않습니다. 호스트는 운영자 본인과 가족입니다. 다른 호스트 가정과 연결하게 되면 그때 제공받는 자·항목·목적·보유 기간을 알리고 따로 동의를 받습니다. 법령에 따라 수사기관 등이 정해진 절차로 요구하는 경우는 예외입니다.</p>
+    </section>
+
+    <section id="providers">
+      <h2><span lang="en">5. Service providers and transfers abroad</span><span lang="ko">5. 처리 위탁·국외 이전</span></h2>
+      <div lang="en">
+        <p>We use the companies below to run the service. Information is sent over an encrypted internet connection.</p>
+        <div class="box">
+          <p><strong>Oracle Corporation — Oracle Cloud Infrastructure, Chuncheon region (South Korea)</strong> · processing on our behalf</p>
+          <ul>
+            <li>Task: runs the server for busanfriend.com — it serves the website and stores the member, application and question information received through the website (sections 1-a to 1-c)</li>
+            <li>The information stays in South Korea — this is not a transfer abroad. It is kept for the periods in section 3.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <p><strong>Google LLC (United States)</strong> · processing on our behalf and transfer abroad</p>
+          <ul>
+            <li>Recipient: Google LLC, United States (contact: the “Contact us” link in Google’s Privacy Policy, <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>)</li>
+            <li>What is transferred, and why:
+              <ul>
+                <li>Google Forms — if you use our Google Form: everything you write in it, to receive your application or question</li>
+                <li>Gmail — the operator’s email: emails we exchange with you, and the notification emails sent to the operator when an application or question arrives through the website (your name, contact details and the details of the application or question), to reply to you and to know that a new one has arrived</li>
+                <li>Google Analytics — on busanfriend.com only: a cookie identifier, device and browser information, pages viewed and approximate region, for visit statistics</li>
+                <li>Google log-in — when you open a page that has log-in, and when you log in with Google: your IP address and browser information reach Google (the log-in button is loaded from Google); when you log in, Google passes us the information in 1-a with your consent</li>
+                <li>Google Fonts — when you open a page: your IP address and browser information, to display the site’s fonts</li>
+                <li>YouTube — only if you agree to filming: your face and voice in the videos we publish (your face is blurred if you asked), to introduce Busan Friend</li>
+              </ul>
+            </li>
+            <li>When and how: each time you use one of the services above (sending a form, emailing, opening a page, logging in) and when we publish a video, over an encrypted internet connection</li>
+            <li>Kept for: Google Form responses and emails about applications and questions — 1 year from receipt (see section 3); Google Analytics — 2 months; YouTube — until you ask us to take the video down; Google log-in and Google Fonts — the operator does not receive or keep this connection information, and Google handles it under its own policy</li>
+            <li>How to refuse, and what happens if you do: you can refuse Google Analytics as described in section 6, and the site works the same. You can log in with Kakao instead of Google. If you don’t want your application or question to go to Google, send it by chat app (Instagram DM, WhatsApp, Telegram or KakaoTalk) — the Google Form, email and the website form (whose notification goes through Gmail) all pass through Google, so you can’t use them in that case. If you block Google Fonts in your browser, the site is shown in your browser’s default fonts. For YouTube, choose “No filming, please” or “Yes, but please blur my face” on the application (or just tell us), and you can ask us to take a video down at any time — your answer changes nothing about your stay.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <p><strong>Kakao Corp. (South Korea)</strong> · Kakao log-in and Kakao Maps (not a transfer abroad)</p>
+          <ul>
+            <li>Kakao log-in: you log in on Kakao’s own page, and with your consent Kakao passes us the information in 1-a.</li>
+            <li>Kakao Maps: when you open the course map, your IP address and browser information reach Kakao so the map can be shown.</li>
+          </ul>
+        </div>
+        <p class="small">If you contact us on a chat app you choose, your ID on it and our conversation are also handled by that company under its own policy: Meta Platforms, Inc. (United States) — Instagram and WhatsApp; Telegram (outside South Korea); Kakao Corp. (South Korea) — KakaoTalk.</p>
+      </div>
+      <div lang="ko">
+        <p>운영자는 서비스를 위해 아래 회사의 서비스를 씁니다. 정보는 암호화된 인터넷 연결로 전송됩니다.</p>
+        <div class="box">
+          <p><strong>Oracle Corporation — Oracle Cloud Infrastructure 춘천 리전(대한민국)</strong> · 처리 위탁</p>
+          <ul>
+            <li>맡긴 일: busanfriend.com 서버 — 웹사이트를 보여 주고, 웹사이트로 받은 회원·신청·질문 정보(1항 가~다)를 저장</li>
+            <li>정보는 대한민국 안에 있으며 국외 이전이 아닙니다. 보관 기간은 3항과 같습니다.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <p><strong>Google LLC (미국)</strong> · 처리 위탁·국외 이전</p>
+          <ul>
+            <li>이전받는 자: Google LLC, 미국 (연락처: 구글 개인정보처리방침(<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>)의 「문의하기」)</li>
+            <li>이전 항목과 목적:
+              <ul>
+                <li>구글 폼 — 구글 폼으로 신청·질문할 때: 폼에 적은 내용 전부 (목적: 신청·질문 접수)</li>
+                <li>Gmail — 운영자의 이메일: 이용자와 주고받은 이메일, 웹사이트로 신청·질문이 들어오면 운영자에게 가는 접수 알림 메일(이름·연락처와 신청·질문 내용) (목적: 답장과 새 접수 확인)</li>
+                <li>구글 애널리틱스 — busanfriend.com에서만: 쿠키 식별자, 기기·브라우저 정보, 본 페이지, 대략적인 지역 (목적: 방문 통계)</li>
+                <li>구글 로그인 — 로그인 기능이 있는 페이지를 열 때와 구글로 로그인할 때: 접속 IP 주소와 브라우저 정보(로그인 버튼을 구글에서 불러옴), 로그인하면 구글이 이용자 동의를 받아 1-가의 정보를 운영자에게 넘겨줌 (목적: 구글 로그인)</li>
+                <li>Google Fonts — 페이지를 열 때: 접속 IP 주소와 브라우저 정보 (목적: 사이트 글꼴 표시)</li>
+                <li>유튜브 — 촬영에 동의한 경우: 운영자가 올리는 영상에 담긴 얼굴·목소리(요청하면 얼굴은 흐리게) (목적: Busan Friend 소개 영상 게시)</li>
+              </ul>
+            </li>
+            <li>이전 시기·방법: 위 서비스를 이용할 때마다(폼 보내기, 이메일, 페이지 열기, 로그인)와 영상을 올릴 때 암호화된 인터넷 연결로 전송</li>
+            <li>보유 기간: 구글 폼 응답과 신청·질문에 관한 이메일 — 받은 날부터 1년(3항 참고) / 구글 애널리틱스 — 2개월 / 유튜브 — 내려 달라고 요청할 때까지 / 구글 로그인·Google Fonts — 운영자는 이 접속 정보를 받거나 보관하지 않으며, 구글이 자체 방침에 따라 처리합니다</li>
+            <li>거부 방법과 거부 시 불이익: 구글 애널리틱스는 6항 방법으로 거부할 수 있고, 거부해도 사이트 이용에 지장이 없습니다. 구글 대신 카카오로 로그인할 수 있습니다. 신청·질문이 구글로 넘어가는 것을 원하지 않으면 채팅 앱(인스타그램 DM·WhatsApp·텔레그램·카카오톡)으로 보내 주세요 — 구글 폼·이메일·웹사이트 신청서(접수 알림이 Gmail을 거침)는 모두 구글을 거치므로 이때는 쓸 수 없습니다. 브라우저에서 Google Fonts를 막으면 사이트가 브라우저 기본 글꼴로 보입니다. 유튜브는 신청서에서 「찍지 말아 주세요」나 「얼굴은 흐리게 해 주세요」를 고르거나 따로 알려 주시면 되고, 공개한 영상은 언제든 내려 달라고 요청할 수 있습니다. 무엇을 골라도 체류는 달라지지 않습니다.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <p><strong>Kakao Corp. (대한민국)</strong> · 카카오 로그인·카카오맵 (국외 이전 아님)</p>
+          <ul>
+            <li>카카오 로그인: 이용자가 카카오 화면에서 직접 로그인하고, 카카오가 이용자 동의를 받아 1-가의 정보를 운영자에게 넘겨줍니다.</li>
+            <li>카카오맵: 코스 지도를 열면 지도를 보여 주기 위해 접속 IP 주소와 브라우저 정보가 카카오에 전달됩니다.</li>
+          </ul>
+        </div>
+        <p class="small">이용자가 고른 채팅 앱으로 연락하면, 그 앱의 아이디와 대화 내용은 해당 회사가 자체 방침에 따라서도 처리합니다: Meta Platforms, Inc.(미국) — 인스타그램·WhatsApp, 텔레그램(국외), 카카오(대한민국) — 카카오톡.</p>
+      </div>
+    </section>
+
+    <section id="cookies">
+      <h2><span lang="en">6. Cookies, browser storage and other tools</span><span lang="ko">6. 쿠키·브라우저 저장소·외부 도구</span></h2>
+      <div lang="en">
+        <ul>
+          <li><strong>Staying logged in (essential):</strong> when you log in, your log-in information (a log-in token) is stored in your browser — in browser storage or an essential cookie. It is deleted when you log out, and you stay logged in for up to 14 days after you last use the site. We also use a short-lived cookie that keeps log-in secure by preventing forged log-in requests; it expires by itself after 10 minutes. These are not used for advertising or tracking. If you block them, you can’t log in, but you can still read the site and apply or ask by Google Form, email or chat app.</li>
+          <li><strong>Google Analytics (busanfriend.com only):</strong> we use cookies (such as <code>_ga</code>) for visit statistics. You can refuse by blocking cookies in your browser or installing Google’s opt-out add-on (<a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">tools.google.com/dlpage/gaoptout</a>). The site works the same either way.</li>
+          <li><strong>Fonts, maps and log-in button:</strong> pages load Google Fonts, Kakao Maps (the course map) and Google’s log-in button from those companies’ servers, which receive your IP address and browser information (see section 5).</li>
+          <li><strong>Location:</strong> we don’t use location information. The course map does not use your current location.</li>
+        </ul>
+      </div>
+      <div lang="ko">
+        <ul>
+          <li><strong>로그인 상태 유지(필수):</strong> 로그인하면 로그인 정보(로그인 토큰)를 브라우저 저장소 또는 필수 쿠키로 이용자의 브라우저에 저장합니다. 로그인 정보는 로그아웃하면 지워지고, 로그인은 마지막으로 사용한 뒤 14일까지 유지됩니다. 로그인 요청 위조를 막기 위한 짧은 보안 쿠키도 쓰며, 이 쿠키는 10분 뒤 저절로 사라집니다. 광고·추적용이 아닙니다. 이를 막으면 로그인할 수 없지만, 사이트 둘러보기와 구글 폼·이메일·채팅 앱으로 신청·질문하기는 할 수 있습니다.</li>
+          <li><strong>구글 애널리틱스(busanfriend.com에서만):</strong> 방문 통계를 위해 쿠키(<code>_ga</code> 등)를 씁니다. 브라우저 설정에서 쿠키를 막거나 구글의 차단 부가기능(<a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">tools.google.com/dlpage/gaoptout</a>)을 설치하면 거부할 수 있고, 거부해도 사이트 이용에 지장이 없습니다.</li>
+          <li><strong>글꼴·지도·로그인 버튼:</strong> 페이지를 열 때 Google Fonts(글꼴), 카카오맵(코스 지도), 구글 로그인 버튼을 그 회사 서버에서 불러오며, 이때 접속 IP 주소와 브라우저 정보가 그 회사에 전달됩니다(5항 참고).</li>
+          <li><strong>위치정보:</strong> 위치정보를 쓰지 않습니다. 코스 지도는 이용자의 현재 위치를 쓰지 않습니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="rights">
+      <h2><span lang="en">7. Your rights and how to delete your data</span><span lang="ko">7. 이용자의 권리와 삭제 요청 방법</span></h2>
+      <p lang="en">You can ask at any time to see, correct or delete your personal information, to stop us using it, to withdraw your consent, or to close your account.</p>
+      <p lang="ko">이용자는 언제든 자신의 개인정보 열람·정정·삭제·처리 정지, 동의 철회, 회원 탈퇴를 요청할 수 있습니다.</p>
+      <div class="box" id="delete-data">
+        <h3><span lang="en">How to delete your data or close your account</span><span lang="ko">개인정보 삭제·탈퇴 요청 방법</span></h3>
+        <div lang="en">
+          <ul>
+            <li>Email us at <a href="mailto:kakado79@gmail.com">kakado79@gmail.com</a>. Tell us which account you used (Google or Kakao) and that account’s email address or name. The website doesn’t have an account-deletion button, so please ask by email.</li>
+            <li>We’ll confirm it’s you, act within 10 days, and let you know when it’s done.</li>
+            <li>Closing your account deletes your account details, consent records, log-in records, and the applications and questions you sent through the website, together with the notification emails about them. Backups clear within 14 days. You can sign up again later with the same Google or Kakao account.</li>
+            <li>To delete a Google Form response, an email or a chat message, ask us in the same way and we’ll delete it.</li>
+            <li>Disconnecting Busan Friend in your Google or Kakao account settings doesn’t close your Busan Friend account automatically yet. If you want your data deleted after disconnecting, please email us.</li>
+            <li>A legal representative or someone you authorise can also make a request, with proof of authority.</li>
+          </ul>
+        </div>
+        <div lang="ko">
+          <ul>
+            <li><a href="mailto:kakado79@gmail.com">kakado79@gmail.com</a>으로 이메일을 보내 주세요. 가입한 계정(구글·카카오)과 그 계정의 이메일 주소나 이름을 함께 적어 주세요. 웹사이트에는 탈퇴 버튼이 없으니 이메일로 요청해 주세요.</li>
+            <li>본인 확인 후 10일 안에 처리하고 결과를 알려 드립니다.</li>
+            <li>탈퇴하면 회원 정보·약관 동의 기록·로그인 기록과 웹사이트로 보낸 신청서·질문, 그 접수 알림 메일이 삭제됩니다(백업본은 14일 안에 지워집니다). 나중에 같은 구글·카카오 계정으로 다시 가입할 수 있습니다.</li>
+            <li>구글 폼 응답·이메일·채팅 내용의 삭제도 같은 방법으로 요청하면 지워 드립니다.</li>
+            <li>구글·카카오 계정 설정에서 Busan Friend 연결을 끊어도 아직은 자동으로 탈퇴되지 않습니다. 연결을 끊은 뒤 정보 삭제를 원하면 이메일로 알려 주세요.</li>
+            <li>법정대리인이나 위임받은 사람도 요청할 수 있습니다(위임 사실을 확인할 수 있는 자료 필요).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="children">
+      <h2><span lang="en">8. Children under 14</span><span lang="ko">8. 만 14세 미만 아동</span></h2>
+      <p lang="en">People under 14 can’t sign up or apply. If a child is coming with you, a parent or guardian should apply — it’s fine to include the child’s details (such as the number of guests or foods the child can’t eat) in the application. If we learn that a child under 14 has signed up or applied themselves, we delete that information without delay.</p>
+      <p lang="ko">만 14세 미만은 회원 가입과 체류 신청을 할 수 없습니다. 아동과 함께 오는 경우 보호자가 신청해 주세요. 보호자가 신청서에 함께 오는 아동의 정보(인원, 못 먹는 음식 등)를 적는 것은 괜찮습니다. 만 14세 미만 아동이 직접 가입하거나 신청한 것을 알게 되면 지체 없이 삭제합니다.</p>
+    </section>
+
+    <section id="security">
+      <h2><span lang="en">9. How we protect your information</span><span lang="ko">9. 안전성 확보 조치</span></h2>
+      <ul lang="en">
+        <li>All connections are encrypted (HTTPS).</li>
+        <li>Only admin accounts approved by the operator can open the admin pages, and each gets only the access it needs.</li>
+        <li>We don’t receive passwords — you log in with Google or Kakao.</li>
+        <li>We use a server firewall and apply security updates.</li>
+        <li>We keep web server logs of your visits for only 1 day, back up daily, and keep each backup for only 14 days.</li>
+        <li>We don’t print personal information.</li>
+      </ul>
+      <ul lang="ko">
+        <li>모든 접속을 암호화(HTTPS)합니다.</li>
+        <li>관리자 화면은 운영자가 허락한 관리자 계정만 들어갈 수 있고, 권한을 필요한 만큼만 줍니다.</li>
+        <li>비밀번호를 받지 않습니다(구글·카카오 로그인).</li>
+        <li>서버 방화벽과 보안 업데이트를 적용합니다.</li>
+        <li>이용자의 웹 서버 접속 기록은 하루만 보관하고, 매일 백업하며 백업본은 14일만 보관합니다.</li>
+        <li>개인정보를 종이로 출력하지 않습니다.</li>
+      </ul>
+    </section>
+
+    <section id="contact">
+      <h2><span lang="en">10. Privacy officer</span><span lang="ko">10. 개인정보 보호책임자</span></h2>
+      <p lang="en">For questions, complaints or help with your personal information, please contact:</p>
+      <p lang="ko">개인정보 처리에 관한 문의·불만·피해 구제는 아래로 연락해 주세요.</p>
+      <div class="box">
+        <ul>
+          <li><span lang="en">Privacy officer: Donghyun (Busan Friend operator)</span><span lang="ko">개인정보 보호책임자: 동현 (Busan Friend 운영자)</span></li>
+          <li><span lang="en">Email:</span><span lang="ko">이메일:</span> <a href="mailto:kakado79@gmail.com">kakado79@gmail.com</a></li>
+          <li><span lang="en">Busan Friend is a pilot service run by an individual in Busan, South Korea.</span><span lang="ko">Busan Friend는 대한민국 부산에서 개인이 운영하는 시범 서비스입니다.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="help">
+      <h2><span lang="en">11. If you need more help</span><span lang="ko">11. 권익침해 구제 방법</span></h2>
+      <div lang="en">
+        <p>In Korea, you can also contact these organisations for reports or advice about privacy:</p>
+        <ul>
+          <li>Personal Information Infringement Report Center (KISA): 118 (from Korea) · <a href="https://privacy.kisa.or.kr" target="_blank" rel="noopener">privacy.kisa.or.kr</a></li>
+          <li>Personal Information Dispute Mediation Committee: 1833-6972 · <a href="https://www.kopico.go.kr" target="_blank" rel="noopener">www.kopico.go.kr</a></li>
+          <li>Supreme Prosecutors’ Office: 1301 (from Korea) · <a href="https://www.spo.go.kr" target="_blank" rel="noopener">www.spo.go.kr</a></li>
+          <li>Korean National Police Agency: 182 (from Korea) · <a href="https://ecrm.police.go.kr" target="_blank" rel="noopener">ecrm.police.go.kr</a></li>
+        </ul>
+        <p>If you live in the EU or the UK, you can also contact your local data protection authority.</p>
+      </div>
+      <div lang="ko">
+        <p>개인정보 침해에 대한 신고·상담이 필요하면 아래 기관에 문의할 수 있습니다.</p>
+        <ul>
+          <li>개인정보침해신고센터: (국번 없이) 118 · <a href="https://privacy.kisa.or.kr" target="_blank" rel="noopener">privacy.kisa.or.kr</a></li>
+          <li>개인정보분쟁조정위원회: 1833-6972 · <a href="https://www.kopico.go.kr" target="_blank" rel="noopener">www.kopico.go.kr</a></li>
+          <li>대검찰청: (국번 없이) 1301 · <a href="https://www.spo.go.kr" target="_blank" rel="noopener">www.spo.go.kr</a></li>
+          <li>경찰청: (국번 없이) 182 · <a href="https://ecrm.police.go.kr" target="_blank" rel="noopener">ecrm.police.go.kr</a></li>
+        </ul>
+        <p>유럽연합(EU)이나 영국에 사는 분은 그 나라의 개인정보 감독기관에도 문의할 수 있습니다.</p>
+      </div>
+    </section>
+
+    <section id="changes">
+      <h2><span lang="en">12. Changes to this policy</span><span lang="ko">12. 방침의 변경</span></h2>
+      <p lang="en">We announce changes on the website 7 days before they take effect, or 30 days before for important changes that are less favourable to you. For changes that are less favourable to members, we ask for your consent again the next time you log in. If the English and Korean versions differ, the Korean version applies.</p>
+      <p lang="ko">이 방침을 바꿀 때는 시행 7일 전부터(이용자에게 불리한 중요한 변경은 30일 전부터) 웹사이트에 알리고, 회원에게 불리한 변경은 다음 로그인 때 다시 동의를 받습니다. 영어와 한국어 내용이 다르면 한국어를 기준으로 합니다.</p>
+      <p><span lang="en">Version 1.0 · Effective 5 December 2026</span><span lang="ko">버전 1.0 · 시행일 2026년 12월 5일</span> · <a class="keep-lang" href="terms.html"><span lang="en">Terms of Use</span><span lang="ko">이용약관</span></a></p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Busan Friend · <span lang="en">Busan, South Korea</span><span lang="ko">대한민국 부산</span> · <a href="mailto:kakado79@gmail.com">kakado79@gmail.com</a> · <a href="https://www.instagram.com/busanfriend79/" target="_blank" rel="noopener">Instagram</a>
+    · <a class="keep-lang" href="privacy.html" aria-current="page"><span lang="en">Privacy</span><span lang="ko">개인정보 처리방침</span></a>
+    · <a class="keep-lang" href="terms.html"><span lang="en">Terms</span><span lang="ko">이용약관</span></a>
+  </div>
+</footer>
+
+<script>
+  // 오른쪽 위 EN / 한국어 버튼: 새로 불러오지 않고 바꾸며, 주소의 ?lang=ko 도 같이 바꿔 링크로 공유할 수 있게 한다(첫 화면과 같은 방식).
+  // 다른 문서로 가는 링크(.keep-lang)에도 고른 언어를 붙인다.
+  const TITLES = { en: "Privacy Policy — Busan Friend", ko: "개인정보 처리방침 — Busan Friend" };
+  function setLang(l) {
+    const root = document.documentElement;
+    root.dataset.lang = l;
+    root.lang = l;
+    document.title = TITLES[l];
+    const q = new URLSearchParams(location.search);
+    l === "ko" ? q.set("lang", "ko") : q.delete("lang");
+    history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash);
+    document.querySelectorAll(".langs a").forEach((a) => a.setAttribute("aria-current", a.dataset.l === l));
+    document.querySelectorAll("a.keep-lang").forEach((a) => {
+      const u = new URL(a.getAttribute("href"), location.href);
+      l === "ko" ? u.searchParams.set("lang", "ko") : u.searchParams.delete("lang");
+      a.href = u.pathname + u.search + u.hash;
+    });
+  }
+  document.querySelectorAll(".langs a").forEach((a) => a.onclick = (e) => { e.preventDefault(); setLang(a.dataset.l); });
+  setLang(document.documentElement.dataset.lang);
+</script>
+</body>
+</html>
