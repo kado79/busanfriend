@@ -11,6 +11,13 @@
   - bf-back(/api)이 있는 주소에서만 켠다. busanfriend.com 은 아직 GitHub Pages 라 /api 가 없다
     → busanfriend.com 을 오라클로 옮길 때(6단계) AUTH_HOSTS 에 busanfriend.com·www.busanfriend.com 을 넣는다.
   - 카카오 JavaScript 키는 지도와 같은 map/kakao-key.js(window.KAKAO_JS_KEY)를 쓴다. 구글 client ID·카카오 JS 키는 공개용 값이다.
+  - 다른 스크립트(survey.js — 질문·신청서 창)가 쓸 수 있게 window.bfAuth 를 연다(이 주소에서만 생긴다):
+      ensureLogin(reason) 로그인돼 있으면 바로 me, 아니면 로그인 창을 안내 줄(#auth-why)과 함께 열고
+                          로그인이 끝나면 me, 그냥 닫으면 null. reason: "ask" | "apply" (안내 문구)
+      authedFetch(path, { method, body })  저장된 토큰으로 /api 를 부른다. 401·403 이면 refresh 한 번 뒤 다시 부르고,
+                          refresh 가 안 되면 토큰을 지우고(me=null) 에러를 던진다(e.status·e.data 유지).
+                          refresh 에 성공한 뒤의 401·403 은 로그인 문제가 아니라서 토큰을 그대로 두고 던진다
+      me()                지금 로그인한 계정(/auth/me 응답) 또는 null
 */
 (() => {
   const AUTH_HOSTS = ["busanfriend.duckdns.org"];
@@ -49,6 +56,7 @@
     if (!res.ok) {
       const e = new Error((data && data.message) || "");
       e.status = res.status;
+      e.data = data; // 400 응답의 invalidParams(어느 칸인지) 등 — survey.js 가 쓴다
       throw e;
     }
     return data;
@@ -60,6 +68,7 @@
   //  - 가입:   { mode: "signup", ticket, items }      — 가입 안 된 계정
   //  - 재동의: { mode: "reconsent", tokens, items }   — 가입한 회원인데 필수 약관이 새로 생겼거나 버전이 올라감
   let consent = null;
+  let waiter = null;   // ensureLogin 이 로그인 창 결과를 기다리는 중이면 그 resolve (창이 닫힐 때 me 또는 null 로 부른다)
 
   // l: 언어 버튼을 누른 순간에는 아직 바뀌기 전이라, 누른 버튼의 언어를 넘겨받는다
   function render(l = lang()) {
@@ -301,6 +310,9 @@
       api("/auth/logout", { method: "POST", token: consent.tokens.accessToken }).catch(() => {});
     }
     consent = null;
+    // ensureLogin 이 기다리는 중이면 결과를 넘긴다 — 로그인이 끝나 닫혔으면 me, 그냥 닫았으면 null
+    $("auth-why").hidden = true;
+    if (waiter) { const w = waiter; waiter = null; w(me); }
   });
   $("auth-kakao").onclick = kakaoLogin;
   $("auth-all").onchange = (e) => { boxes().forEach((b) => (b.checked = e.target.checked)); sync(); };
@@ -311,5 +323,67 @@
   $("auth-logout").onclick = logout;
   document.querySelectorAll(".langs a").forEach((a) => a.addEventListener("click", () => { if (me) render(a.dataset.l); }));
 
-  restore();
+  const ready = restore();
+
+  // ── 다른 스크립트용: 로그인 확인·토큰 붙여 부르기 (survey.js) ─────
+  async function ensureLogin(reason) {
+    // 페이지를 막 열어 restore() 가 아직 안 끝났을 수 있다 → 끝난 뒤 판단한다
+    try { await ready; } catch { /* 되살리기 실패 — 로그인 안 된 것으로 본다 */ }
+    if (me) return me;
+    if (waiter) { const w = waiter; waiter = null; w(null); }
+    return new Promise((resolve) => {
+      waiter = resolve;
+      const why = $("auth-why");
+      why.innerHTML = reason === "apply"
+        ? bi("Please log in to send your application.", "신청서를 보내려면 먼저 로그인해 주세요.")
+        : bi("Please log in to send your question.", "질문을 보내려면 먼저 로그인해 주세요.");
+      why.hidden = false;
+      open(); // 로그인·가입·재동의가 끝나 창이 닫히면 close 이벤트에서 resolve
+    });
+  }
+
+  // api() 와 같지만 저장된 토큰을 붙인다. 401·403 이면 restore() 와 같은 규칙으로 refresh 한 번 뒤 다시 부른다.
+  async function authedFetch(path, { method = "GET", body } = {}) {
+    const t = load();
+    let last = Object.assign(new Error(""), { status: 401 });
+    if (t) {
+      try {
+        return await api(path, { method, body, token: t.accessToken });
+      } catch (e) {
+        if (e.status !== 401 && e.status !== 403) throw e;
+        last = e;
+      }
+      let token = null;
+      let refreshed = false; // 이 호출이 refresh 에 성공해 받은 토큰인가
+      try {
+        const n = await api("/auth/refresh", { method: "POST", body: { refreshToken: t.refreshToken } });
+        save(n);
+        token = n.accessToken;
+        refreshed = true;
+      } catch (re) {
+        if (!re.status) throw re; // 네트워크 오류 — 토큰은 그대로 두고 오류만 알린다
+        // 같은 refresh 는 한 번만 쓸 수 있다. 다른 탭(또는 동시에 부른 요청)이 먼저 재발급해 저장했으면 그것을 쓴다.
+        const cur = load();
+        if (cur && cur.refreshToken !== t.refreshToken) token = cur.accessToken;
+      }
+      if (token) {
+        try {
+          return await api(path, { method, body, token });
+        } catch (e) {
+          // refresh 에 성공했으면 로그인은 살아 있다(서버 refresh 가 폐기·블랙리스트·탈퇴 계정을 401 로 거절한다).
+          // 그 뒤의 401·403 은 로그인 문제가 아니라(예: 서버 앞 보안 장치가 요청 글을 막은 403) 지우지 않고 그대로 던진다.
+          // 지우면 다시 로그인해도 같은 403 이 나 「다시 로그인」이 끝없이 되풀이된다.
+          if (refreshed || (e.status !== 401 && e.status !== 403)) throw e;
+          last = e;
+        }
+      }
+    }
+    // 재발급까지 실패 — 이 브라우저의 로그인을 지운다(다시 로그인해야 한다)
+    clear();
+    me = null;
+    render();
+    throw last;
+  }
+
+  window.bfAuth = { ensureLogin, authedFetch, me: () => me };
 })();

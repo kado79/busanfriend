@@ -1,6 +1,6 @@
 ## 하네스: BusanFriend 웹 (bf-front)
 
-**목표:** busanfriend.com 소개 사이트(정적 HTML·CSS·JS, 빌드 단계 없음)를 관리한다. 영어 기본 + 한국어, 해안 코스 지도(`map/`), 웹 로그인·회원가입(`login.js`).
+**목표:** busanfriend.com 소개 사이트(정적 HTML·CSS·JS, 빌드 단계 없음)를 관리한다. 영어 기본 + 한국어, 해안 코스 지도(`map/`), 웹 로그인·회원가입(`login.js`), 질문·신청서 창(`survey.js`).
 
 > 이 파일이 `.claude/` 안에 있는 이유: 저장소 맨 위 폴더가 그대로 사이트라서, `.`·`_` 로 시작하는 폴더만 GitHub Pages(Jekyll 기본 빌드)에 공개되지 않는다. 데모 배포도 `.claude/` 를 빼고 올린다.
 
@@ -37,6 +37,16 @@
 - 로그인 버튼이 보이면 login.js 가 `body.auth-on` 을 붙인다. 좁은 화면(760px 이하)에서는 이 표시로 로고를 버튼 묶음 아래로 내린다(오른쪽 위 묶음이 로고를 덮지 않게). 버튼에 무엇을 더 넣으면 휴대폰 폭 360px 에서 다시 확인한다.
 - 구글 동의화면이 「테스트 중」이라 테스트 사용자로 등록한 계정만 구글 로그인된다(일반 공개는 개인정보처리방침·이용약관 공개 주소가 필요).
 - 구글 OAuth 「승인된 JavaScript 원본」·카카오 「JavaScript SDK 도메인」은 포트까지 포함한 주소(origin)로 등록한다 — 데모는 `https://busanfriend.duckdns.org:7070`. 빠지면 데모에서 소셜 로그인이 실패한다.
+
+## 질문·신청서 창 (`survey.js`)
+
+- 「먼저 물어보기」 링크 3곳·「신청하기」 링크 2곳에 `data-survey`(`ask`·`apply`)가 붙어 있다. `href` 는 구글 폼 주소 그대로 둔다.
+  - 로그인 버튼이 보이는 주소(`AUTH_HOSTS`)에서는 `survey.js` 가 링크를 가로채 로그인(`window.bfAuth.ensureLogin`, 안내 줄 `#auth-why`) → `dialog#survey-ask`(질문) / `dialog#survey-apply`(3단계 신청서)를 연다.
+  - 그 밖의 주소(지금의 busanfriend.com)에서는 `login.js`·`survey.js` 가 아무것도 하지 않아 구글 폼으로 그대로 간다.
+- 보내기: `POST /api/web/data/survey/ask-first`·`/apply-to-stay`(`window.bfAuth.authedFetch`). 401·403 은 로그인이 풀렸을 때만 다시 로그인 창을 띄우고, 로그인이 살아 있는데 거절되면 「보내지 못했습니다」로 끝낸다(로그인 창이 되풀이해 뜨지 않게). 429 는 「잠시 뒤 다시」.
+- 입력 칸 글자 수·필수·날짜 규칙(도착 ≥ 한국 오늘, 출발 ≥ 도착, 최대 5일)은 서버 검사와 같게 맞춰 두었다. 서버 규칙을 바꾸면 여기도 같이 바꾼다.
+- **「하고 싶은 것」 선택지는 `#together` 체험 카드(`.card[data-photos]`)에서 자동으로 만든다.** 카드를 더하거나 키를 바꾸면 bf-admin `apps/admin/app/(admin)/_pages/ApplyToStay/activityLabels.ts` 의 글자 표도 함께 바꾼다(관리자 화면에 키 대신 이름을 보이는 표).
+- 비용·안전·촬영·개인정보·알게 된 곳 문구는 구글 폼 원본 그대로다. 손님이 적은 값은 `textContent`·`value` 로만 다룬다(`innerHTML` 금지).
 
 ## 글·디자인 규칙
 
@@ -78,3 +88,4 @@
 | 2026-12-05 | 공통 운영 규칙에 「main 에서 바로 작업」 추가 (사용자 지시) |
 | 2026-12-05 | 공통 운영 규칙에 「환경은 데모·운영 두 개뿐 — 로컬에서 띄워 시험하지 않음」 추가 (사용자 지시) |
 | 2026-12-05 | 데모 주소를 `https://busanfriend.duckdns.org:7070` 으로 고침 — 주소별 동작 표, 소셜 로그인 origin 등록 안내, 공통 운영 규칙 「서버」 항목(4개 레포 같은 문구) |
+| 2026-12-05 | 「질문·신청서 창 (`survey.js`)」 절 추가 — 링크 가로채기·로그인 연결·보내기 오류 처리, 체험 카드에서 선택지 자동 생성(카드를 바꾸면 bf-admin 글자 표도) |
