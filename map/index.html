@@ -16,13 +16,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- 방문자 집계: Google Analytics 4 (kakado79@gmail.com, 속성 busanfriend.com). 링크의 utm_source 로 채널별 유입을 센다 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-NJ0TJZCLLF"></script>
+<!-- 방문자 집계: Google Analytics 4 (kakado79@gmail.com, 속성 busanfriend.com). 링크의 utm_source 로 채널별 유입을 센다.
+     운영 주소(busanfriend.com)에서만 집계 스크립트를 불러온다 — 데모(busanfriend.duckdns.org)·로컬 방문이 통계에 섞이지 않게. -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-NJ0TJZCLLF');
+  if (/^(www\.)?busanfriend\.com$/.test(location.hostname)) {
+    const ga = document.createElement("script");
+    ga.async = true;
+    ga.src = "https://www.googletagmanager.com/gtag/js?id=G-NJ0TJZCLLF";
+    document.head.appendChild(ga);
+    gtag('js', new Date());
+    gtag('config', 'G-NJ0TJZCLLF');
+  }
 </script>
 <title>부산 해안 코스 지도</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
