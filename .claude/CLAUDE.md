@@ -20,9 +20,9 @@
 | 주소 | 서비스 | 로그인 버튼 | GA4 집계 | 검색 노출 |
 |---|---|---|---|---|
 | `https://busanfriend.com` | GitHub Pages(`pages` 원격 main) | 숨김 (`/api` 없음) | 켬 | 허용 |
-| `https://busanfriend.duckdns.org` (데모) | 데모 서버 nginx `/` (Jenkins `bf-front-deploy`) | 보임 | 끔 | 막음(서버 설정 noindex·robots) |
+| `https://busanfriend.duckdns.org:7070` (데모) | 데모 서버 nginx `/` (Jenkins `bf-front-deploy`) | 보임 | 끔 | 막음(서버 설정 noindex·robots) |
 
-- 로그인 버튼은 `login.js` 의 `AUTH_HOSTS` 에 있는 주소에서만 보인다. busanfriend.com 을 오라클로 옮기면(6단계) `busanfriend.com`·`www.busanfriend.com` 을 넣는다.
+- 로그인 버튼은 `login.js` 의 `AUTH_HOSTS` 에 있는 주소에서만 보인다(`location.hostname` 비교라 포트와 상관없다 — 데모 `:7070` 도 그대로 맞는다). busanfriend.com 을 오라클로 옮기면(6단계) `busanfriend.com`·`www.busanfriend.com` 을 넣는다.
 - GA4 는 `index.html`·`map/index.html` 머리에서 주소가 busanfriend.com 일 때만 불러온다. 새 페이지를 만들면 같은 조건을 쓴다.
 
 ## 웹 로그인·회원가입 (`login.js`)
@@ -36,6 +36,7 @@
   - 로그아웃할 때 access 가 만료됐으면 재발급한 access 로 다시 로그아웃한다(서버의 refresh 까지 폐기되게).
 - 로그인 버튼이 보이면 login.js 가 `body.auth-on` 을 붙인다. 좁은 화면(760px 이하)에서는 이 표시로 로고를 버튼 묶음 아래로 내린다(오른쪽 위 묶음이 로고를 덮지 않게). 버튼에 무엇을 더 넣으면 휴대폰 폭 360px 에서 다시 확인한다.
 - 구글 동의화면이 「테스트 중」이라 테스트 사용자로 등록한 계정만 구글 로그인된다(일반 공개는 개인정보처리방침·이용약관 공개 주소가 필요).
+- 구글 OAuth 「승인된 JavaScript 원본」·카카오 「JavaScript SDK 도메인」은 포트까지 포함한 주소(origin)로 등록한다 — 데모는 `https://busanfriend.duckdns.org:7070`. 빠지면 데모에서 소셜 로그인이 실패한다.
 
 ## 글·디자인 규칙
 
@@ -55,13 +56,19 @@
 - **커밋은 사용자가 명시적으로 "커밋해"라고 지시한 경우에만 한다.** "수정해" = 코드 수정만. 커밋은 별도 지시 필요.
 - **브랜치를 따지 않고 `main` 에서 바로 작업한다** (혼자 쓰는 저장소 — 2026-12-05 사용자 지시). 기능 브랜치·PR 을 만들지 않고 `main` 에 커밋해 push 한다.
   Jenkins 는 GitHub `main` 만 받아 빌드하므로 **커밋·push 하지 않은 수정은 배포해도 들어가지 않는다** — 배포를 요청할 때 커밋·push 여부를 함께 알린다.
+- **환경은 데모·운영 두 개뿐이다 — 로컬에서 띄워 시험하지 않는다** (2026-12-05 사용자 지시 「개념이 데모, 운영 두개만 있을꺼야. 내가 로컬에서 띄울일은 이제 없어. 테스트 하는건 전부 데모에서 할꺼야 / 규칙이야」).
+  확인은 커밋·push → 사용자가 데모 배포 → 데모 서버에서 한다. 설계·계획·완료 보고에 「로컬 bootRun·localhost:3100 에서 확인」 같은 단계를 넣지 않는다.
+  코드가 컴파일·테스트를 통과하는지 보는 빌드 검사(`./gradlew build`, `pnpm typecheck`·`lint`)는 서버를 띄우는 일이 아니라서 그대로 돌린다.
 - **배포(Jenkins 빌드 트리거)는 사용자가 명시적으로 "배포해"라고 지시한 경우에만 실행한다.** 코드가 완성됐어도 배포는 따로 지시 없으면 하지 않는다.
 - **코드 작업이 끝나 배포가 필요한 시점에는 사용자에게 "배포해 주세요" 라고 능동 요청한다.** 배포 트리거는 항상 사용자 본인이 수행.
 - 서버 SSH 조작(DB 쿼리 실행·파일 전송 등): 사용자 지시 없어도 자동 수행.
 - 파괴적 명령(`rm -rf`, DB drop, 운영 서버 조작)은 확인 후 실행.
 - **외부 콘솔에서 만드는 키·클라이언트·프로젝트 이름은 항상 `busanfriend` 로 시작한다** (예: `busanfriend-js`, `busanfriend-web`, GCP 프로젝트 `busanfriend`).
 - 자격증명·서버 접속·공통 문서는 bf-back 레포 `docs/` (플랫폼 공통 문서 허브)를 본다.
-- **서버**: 데모 = 자택 서버 `busanfriend.duckdns.org`. **운영 = 오라클 프리티어 ARM (구축 전)** — 5단계에서 구축하고 6단계에서 busanfriend.com 을 GitHub Pages 에서 이곳으로 옮긴다. 옮기면 이중 push·`CNAME`·`pages` 원격을 없애고 4개 레포 CLAUDE.md 의 이 항목을 갱신한다.
+- **서버**:
+  - **데모 = 자택 서버, 화면 주소 `https://busanfriend.duckdns.org:7070`** (2026-12-05 전환). 데모 화면·API 주소를 안내하거나 확인할 때는 항상 `:7070` 을 붙인다.
+  - **운영 = 오라클 프리티어 ARM (구축 전)**. 5단계에서 구축하고 6단계에서 `busanfriend.com` 을 GitHub Pages 에서 이곳으로 옮긴다. 구축 전까지 DB 적용·배포·점검 등 서버 작업은 데모만 대상으로 한다.
+  - 운영 서버를 구축하면 bf-admin Jenkinsfile 에 `real` 선택지를 넣고, busanfriend.com 을 옮기면 bf-front 의 이중 push·`CNAME`·`pages` 원격을 없앤다. 그때 4개 레포 CLAUDE.md 의 이 항목을 함께 갱신한다.
 
 ## 변경 이력
 
@@ -69,3 +76,5 @@
 |------|----------|
 | 2026-12-05 | 처음 만듦 — 데모 배포(bf-front-deploy), 웹 로그인·회원가입, 데모 GA 끔, 지도 카카오 키를 My BusanFriend `busanfriend-js` 로 교체 (플랫폼 구축 4단계) |
 | 2026-12-05 | 공통 운영 규칙에 「main 에서 바로 작업」 추가 (사용자 지시) |
+| 2026-12-05 | 공통 운영 규칙에 「환경은 데모·운영 두 개뿐 — 로컬에서 띄워 시험하지 않음」 추가 (사용자 지시) |
+| 2026-12-05 | 데모 주소를 `https://busanfriend.duckdns.org:7070` 으로 고침 — 주소별 동작 표, 소셜 로그인 origin 등록 안내, 공통 운영 규칙 「서버」 항목(4개 레포 같은 문구) |
